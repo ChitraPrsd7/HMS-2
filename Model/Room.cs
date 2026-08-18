@@ -1,23 +1,21 @@
-using System.ComponentModel.DataAnnotations;
-
-namespace HospitalManagementSystem.Model;
-
-public class Room
+namespace HospitalManagementSystem.Model
 {
-    [Key]
-    public int RoomId { get; set; }
+    public class Room
+    {
+        public int RoomId { get; set; }
 
-    [MaxLength(50)]
-    public string? RoomNumber { get; set; }
+        public string? RoomNumber { get; set; }
 
-    [MaxLength(50)]
-    public string? RoomType { get; set; }
+        public string? RoomType { get; set; }
 
-    public int FloorNumber { get; set; }
+        public int FloorNumber { get; set; }
 
-    [MaxLength(30)]
-    public string? Status { get; set; }
+        public string? Status { get; set; }
 
-    public int? DepartmentId { get; set; }
-    public Department? Department { get; set; }
+        // Department FK
+        public int? DepartmentId { get; set; }
+
+        // Department relationship
+        public Department? Department { get; set; }
+    }
 }

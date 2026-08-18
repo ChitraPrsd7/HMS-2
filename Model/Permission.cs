@@ -1,14 +1,15 @@
-using System.ComponentModel.DataAnnotations;
+﻿using System.ComponentModel.DataAnnotations;
 
-namespace HospitalManagementSystem.Model;
-
-public class Permission
+namespace HospitalManagementSystem.Model
 {
-    [Key]
-    public int PermissionId { get; set; }
+    public class Permission
+    {
+        [Key]
+        public int PermissionId { get; set; }
 
-    [Required, MaxLength(100)]
-    public string PermissionName { get; set; } = string.Empty;
+        public string PermissionName { get; set; } = string.Empty;
 
-    public ICollection<RolePermission> RolePermissions { get; set; } = new List<RolePermission>();
+        public ICollection<RolePermission> RolePermissions { get; set; }
+            = new List<RolePermission>();
+    }
 }
